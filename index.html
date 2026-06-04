@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 20rem;
+            border: 10px solid black;
+            height: 6rem;
+            border-radius: 8px;
+            background-color: rgb(29, 29, 29);
+            display: grid;
+            grid-template-columns: repeat(3, 33%);
+            gap: 1px;
+        }
+
+        .container > div {
+            border-radius: 50%;
+            height: 98%;
+            border: 3px solid rgb(49, 49, 49);
+        }
+
+        .bg-red {
+            background-color: rgb(255, 55, 55);
+        }
+
+        .bg-yellow {
+            background-color: rgb(255, 206, 61);
+        }
+
+        .bg-green {
+            background-color: rgb(28, 187, 28);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 5rem;
+                border: 10px solid black;
+                height: 13.5rem;
+                background-color: rgb(29, 29, 29);
+                display: grid;
+                grid-template-columns: repeat(1, 99%);
+                gap: 1px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <script type="text/javascript">
+        const redLamp = document.querySelector(".container > div:last-child")
+        const yellowLamp = document.querySelector(".container > div:nth-child(2)")
+        const greenLamp = document.querySelector(".container > div:first-child")
+
+        function reset() {
+            window.location.reload()
+        }
+
+        window.setTimeout(() => {
+            redLamp.classList.add("bg-red")
+            window.setTimeout(() => {   
+                redLamp.classList.remove("bg-red")
+                yellowLamp.classList.add("bg-yellow")
+                setTimeout(() => {
+                    yellowLamp.classList.remove("bg-yellow")
+                    greenLamp.classList.add("bg-green")
+                    setTimeout(() => {
+                        reset()
+                    },3000)
+                },2000)
+            },3000)
+        }, 1)
+    </script>
+
+</body>
+</html>
